@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muhammad Asfand Yar — Electrical Power Engineer</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Merriweather (Classic Editorial Serif) & Inter (Crisp Sans-Serif) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:ital,wght@0,400;0,700;0,900;1,400&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Merriweather', 'Georgia', 'serif'],
+                    },
+                    colors: {
+                        paper: '#FAF9F6',
+                        ink: '#111827',
+                        navy: {
+                            950: '#071220',
+                            900: '#0B192C',
+                            800: '#142A47',
+                            700: '#1E3D66',
+                        },
+                        gold: {
+                            500: '#B45309',
+                            400: '#D97706',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @media print {
+            header, .no-print, #toast, #exp-filters {
+                display: none !important;
+            }
+            body {
+                background: #FFFFFF !important;
+                color: #111827 !important;
+                font-size: 11pt !important;
+            }
+            main {
+                padding-top: 0 !important;
+            }
+            .print-flat {
+                box-shadow: none !important;
+                border-color: #CBD5E1 !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-paper text-ink dark:bg-navy-950 dark:text-slate-100 antialiased selection:bg-navy-900 selection:text-white dark:selection:bg-white dark:selection:text-navy-950 transition-colors duration-200">
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-white/95 dark:bg-navy-950/95 backdrop-blur-sm border-b border-slate-200 dark:border-slate-800">
+        <div class="max-w-[960px] mx-auto px-5 sm:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Classic Brand Identity -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-9 h-9 rounded-lg bg-navy-900 dark:bg-white text-white dark:text-navy-950 font-serif font-bold text-sm flex items-center justify-center tracking-tight">
+                        MAY
+                    </div>
+                    <div>
+                        <span class="font-serif font-bold text-sm sm:text-base tracking-wide text-ink dark:text-white block leading-none">
+                            MUHAMMAD ASFAND YAR
+                        </span>
+                        <span class="text-[11px] font-medium text-slate-600 dark:text-slate-400 tracking-wider uppercase mt-1 block">
+                            Electrical Power Engineer
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-700 dark:text-slate-300">
+                    <a href="#summary" class="hover:text-navy-900 dark:hover:text-white transition-colors">Summary</a>
+                    <a href="#operations" class="hover:text-navy-900 dark:hover:text-white transition-colors">Operations</a>
+                    <a href="#experience" class="hover:text-navy-900 dark:hover:text-white transition-colors">Experience</a>
+                    <a href="#skills" class="hover:text-navy-900 dark:hover:text-white transition-colors">Skills</a>
+                    <a href="#education" class="hover:text-navy-900 dark:hover:text-white transition-colors">Education</a>
+                    <a href="#contact" class="hover:text-navy-900 dark:hover:text-white transition-colors">Contact</a>
+                </nav>
+
+                <!-- Action Controls -->
+                <div class="flex items-center gap-2 no-print">
+                    <button id="theme-toggle" aria-label="Toggle contrast theme" class="p-2.5 rounded-lg border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-navy-900 transition-colors" title="Switch Light / Dark Contrast">
+                        <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
+                        <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
+                    </button>
+                    <button onclick="window.print()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-navy-900 hover:bg-navy-800 dark:bg-white dark:hover:bg-slate-200 text-white dark:text-navy-950 font-semibold text-xs sm:text-sm transition-colors">
+                        <i data-lucide="printer" class="w-4 h-4"></i>
+                        <span>Print / Save CV</span>
+                    </button>
+                    <button id="mobile-menu-btn" aria-label="Open menu" class="md:hidden p-2.5 rounded-lg border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200">
+                        <i data-lucide="menu" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Drawer -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white dark:bg-navy-950 border-t border-slate-200 dark:border-slate-800 px-5 py-4 space-y-2 no-print">
+            <a href="#summary" class="mobile-link block py-2 text-sm font-medium text-slate-800 dark:text-slate-200">Summary</a>
+            <a href="#operations" class="mobile-link block py-2 text-sm font-medium text-slate-800 dark:text-slate-200">Operations</a>
+            <a href="#experience" class="mobile-link block py-2 text-sm font-medium text-slate-800 dark:text-slate-200">Experience</a>
+            <a href="#skills" class="mobile-link block py-2 text-sm font-medium text-slate-800 dark:text-slate-200">Skills</a>
+            <a href="#education" class="mobile-link block py-2 text-sm font-medium text-slate-800 dark:text-slate-200">Education</a>
+            <a href="#contact" class="mobile-link block py-2 text-sm font-medium text-slate-800 dark:text-slate-200">Contact</a>
+        </div>
+    </header>
+
+    <main class="max-w-[960px] mx-auto px-5 sm:px-8 py-10 sm:py-14 space-y-14">
+
+        <!-- 1. HIGH-CONTRAST EXECUTIVE HERO BLOCK -->
+        <section id="summary" class="rounded-xl overflow-hidden border border-slate-300 dark:border-slate-700 bg-white dark:bg-navy-900/50 shadow-sm print-flat">
+            <!-- Deep Navy Executive Header Band -->
+            <div class="bg-navy-900 text-white px-6 sm:px-10 py-8 sm:py-10 border-b border-navy-800">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                    <span class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-white/10 border border-white/20 text-xs font-semibold tracking-wide uppercase">
+                        <i data-lucide="zap" class="w-4 h-4 text-amber-300"></i>
+                        Power, Industrial &amp; Infrastructure Engineering
+                    </span>
+                    <span class="inline-flex items-center gap-1.5 text-xs sm:text-sm text-slate-200">
+                        <i data-lucide="map-pin" class="w-4 h-4 text-amber-300"></i>
+                        Dera Ismail Khan, Pakistan
+                    </span>
+                </div>
+
+                <h1 class="font-serif font-bold text-3xl sm:text-4xl md:text-[42px] tracking-tight text-white leading-tight">
+                    Muhammad Asfand Yar
+                </h1>
+                <p class="mt-2 text-base sm:text-lg font-medium text-slate-200 tracking-wide">
+                    Electrical Power Engineer
+                </p>
+            </div>
+
+            <!-- Crisp White Paper Summary & Direct Contact Strip -->
+            <div class="px-6 sm:px-10 py-7 sm:py-8 space-y-6">
+                <div>
+                    <h2 class="text-xs font-bold uppercase tracking-widest text-navy-900 dark:text-slate-300 mb-2.5">
+                        Professional Summary
+                    </h2>
+                    <p class="text-[15px] sm:text-base text-slate-800 dark:text-slate-200 leading-relaxed">
+                        Electrical Power Engineer with a BS from COMSATS University and hands-on industrial and site experience. Skilled in maintenance, testing and commissioning of transformers, VCBs/ACBs, protection relays, motors, MCCs and multi-brand VFDs, and in site installation, cable termination and substation energization. Safety-focused (LOTO, safe isolation), organized and reliable. Seeking an Electrical / Site / Maintenance Engineer role in the power, industrial or infrastructure sector.
+                    </p>
+                </div>
+
+                <!-- Direct Contact & Quick Action Pills -->
+                <div class="pt-4 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center gap-3">
+                    <a href="tel:03331652581" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-paper dark:bg-navy-950 text-ink dark:text-white hover:border-navy-900 dark:hover:border-white text-sm font-medium transition-colors">
+                        <i data-lucide="phone" class="w-4 h-4 text-navy-900 dark:text-slate-300"></i>
+                        <span>0333-1652581</span>
+                    </a>
+
+                    <a href="mailto:mohammadasfandyar1327@gmail.com" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-paper dark:bg-navy-950 text-ink dark:text-white hover:border-navy-900 dark:hover:border-white text-sm font-medium transition-colors">
+                        <i data-lucide="mail" class="w-4 h-4 text-navy-900 dark:text-slate-300"></i>
+                        <span>mohammadasfandyar1327@gmail.com</span>
+                    </a>
+
+                    <button onclick="copyText('mohammadasfandyar1327@gmail.com', 'Email address')" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-navy-900 text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-navy-800 text-sm font-medium transition-colors no-print">
+                        <i data-lucide="copy" class="w-4 h-4"></i>
+                        <span>Copy Email</span>
+                    </button>
+
+                    <button onclick="window.print()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-navy-900 hover:bg-navy-800 dark:bg-white dark:hover:bg-slate-200 text-white dark:text-navy-950 text-sm font-semibold transition-colors no-print">
+                        <i data-lucide="file-text" class="w-4 h-4"></i>
+                        <span>Print / Save CV</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. INDUSTRIAL & POWER DISTRIBUTION OPERATIONS SHOWCASE -->
+        <section id="operations" class="space-y-6">
+            <div class="pb-3 border-b-2 border-navy-900 dark:border-slate-700">
+                <span class="text-xs font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">Field &amp; Plant Environment</span>
+                <h2 class="font-serif font-bold text-2xl sm:text-3xl text-ink dark:text-white mt-1">
+                    Industrial &amp; Power Distribution Operations
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Photo 1: High-Voltage Substation & Distribution Switchyard -->
+                <figure class="rounded-xl overflow-hidden bg-white dark:bg-navy-900/40 border border-slate-300 dark:border-slate-800 shadow-sm print-flat flex flex-col">
+                    <div class="aspect-[16/10] w-full bg-slate-100 dark:bg-navy-950 overflow-hidden border-b border-slate-300 dark:border-slate-800">
+                        <img
+                            src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=1200&q=85"
+                            alt="132kV / 11kV Substation and Power Distribution Infrastructure"
+                            loading="lazy"
+                            onerror="handleImgFallback(this, '132kV / 11kV Substation & Switchyard')"
+                            class="w-full h-full object-cover object-center transition-transform duration-300 hover:scale-[1.02]"
+                        />
+                    </div>
+                    <figcaption class="p-4 sm:p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-navy-900 dark:text-slate-400">
+                                Substation &amp; Grid
+                            </span>
+                            <h3 class="font-serif font-bold text-base text-ink dark:text-white mt-1">
+                                132kV / 11kV Substation &amp; Power Distribution Infrastructure
+                            </h3>
+                        </div>
+                        <p class="text-xs text-slate-600 dark:text-slate-300 mt-2">
+                            HT/LT switchgear, busducts, transformer protection, OLTC &amp; safe substation energization.
+                        </p>
+                    </figcaption>
+                </figure>
+
+                <!-- Photo 2: Heavy Industrial Cement / Manufacturing Plant Operations -->
+                <figure class="rounded-xl overflow-hidden bg-white dark:bg-navy-900/40 border border-slate-300 dark:border-slate-800 shadow-sm print-flat flex flex-col">
+                    <div class="aspect-[16/10] w-full bg-slate-100 dark:bg-navy-950 overflow-hidden border-b border-slate-300 dark:border-slate-800">
+                        <img
+                            src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1200&q=85"
+                            alt="Heavy Industrial Plant Maintenance and Drive Systems"
+                            loading="lazy"
+                            onerror="handleImgFallback(this, 'Heavy Industrial Plant & Drive Systems')"
+                            class="w-full h-full object-cover object-center transition-transform duration-300 hover:scale-[1.02]"
+                        />
+                    </div>
+                    <figcaption class="p-4 sm:p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-navy-900 dark:text-slate-400">
+                                Process &amp; Heavy Industry
+                            </span>
+                            <h3 class="font-serif font-bold text-base text-ink dark:text-white mt-1">
+                                Heavy Industrial Plant Maintenance &amp; Drive Systems
+                            </h3>
+                        </div>
+                        <p class="text-xs text-slate-600 dark:text-slate-300 mt-2">
+                            Kiln main drives, raw mill &amp; preheater fan VFDs, slip-ring/squirrel-cage motors &amp; preventive upkeep.
+                        </p>
+                    </figcaption>
+                </figure>
+
+                <!-- Photo 3: Electrical Control Panels, Switchgear & Distribution Systems -->
+                <figure class="rounded-xl overflow-hidden bg-white dark:bg-navy-900/40 border border-slate-300 dark:border-slate-800 shadow-sm print-flat flex flex-col">
+                    <div class="aspect-[16/10] w-full bg-slate-100 dark:bg-navy-950 overflow-hidden border-b border-slate-300 dark:border-slate-800">
+                        <img
+                            src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=1200&q=85"
+                            alt="HT/LT Switchgear, Protection Relays and MCC Panels"
+                            loading="lazy"
+                            onerror="handleImgFallback(this, 'HT/LT Switchgear & MCC Control Panels')"
+                            class="w-full h-full object-cover object-center transition-transform duration-300 hover:scale-[1.02]"
+                        />
+                    </div>
+                    <figcaption class="p-4 sm:p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-navy-900 dark:text-slate-400">
+                                Control &amp; Protection
+                            </span>
+                            <h3 class="font-serif font-bold text-base text-ink dark:text-white mt-1">
+                                HT/LT Switchgear, Protection Relays &amp; MCC Panels
+                            </h3>
+                        </div>
+                        <p class="text-xs text-slate-600 dark:text-slate-300 mt-2">
+                            VCB/SF6/ACB maintenance, relay calibration, PLC/DCS integration &amp; multi-brand VFD tuning.
+                        </p>
+                    </figcaption>
+                </figure>
+
+                <!-- Photo 4: Power Transmission & Distribution Lines / Grid Infrastructure -->
+                <figure class="rounded-xl overflow-hidden bg-white dark:bg-navy-900/40 border border-slate-300 dark:border-slate-800 shadow-sm print-flat flex flex-col">
+                    <div class="aspect-[16/10] w-full bg-slate-100 dark:bg-navy-950 overflow-hidden border-b border-slate-300 dark:border-slate-800">
+                        <img
+                            src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1200&q=85"
+                            alt="Grid Synchronization and Distribution Network Commissioning"
+                            loading="lazy"
+                            onerror="handleImgFallback(this, 'Grid Synchronization & Distribution Network')"
+                            class="w-full h-full object-cover object-center transition-transform duration-300 hover:scale-[1.02]"
+                        />
+                    </div>
+                    <figcaption class="p-4 sm:p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-navy-900 dark:text-slate-400">
+                                Site &amp; Distribution Network
+                            </span>
+                            <h3 class="font-serif font-bold text-base text-ink dark:text-white mt-1">
+                                Grid Synchronization &amp; Distribution Network Commissioning
+                            </h3>
+                        </div>
+                        <p class="text-xs text-slate-600 dark:text-slate-300 mt-2">
+                            Cable routing, duct banks, MDB termination, captive power synchronization &amp; LOTO safety.
+                        </p>
+                    </figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <!-- 3. PROFESSIONAL EXPERIENCE SECTION -->
+        <section id="experience" class="space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-3 border-b-2 border-navy-900 dark:border-slate-700">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">Career Record</span>
+                    <h2 class="font-serif font-bold text-2xl sm:text-3xl text-ink dark:text-white mt-1">
+                        Professional Experience
+                    </h2>
+                </div>
+
+                <!-- Subtle Editorial Filter Tabs -->
+                <div id="exp-filters" class="flex flex-wrap gap-1.5 no-print">
+                    <button data-filter="all" class="exp-tab px-3 py-1.5 rounded-md text-xs font-semibold bg-navy-900 text-white dark:bg-white dark:text-navy-950 transition-colors">
+                        All
+                    </button>
+                    <button data-filter="cement" class="exp-tab px-3 py-1.5 rounded-md text-xs font-semibold border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-navy-900 transition-colors">
+                        Cement &amp; Heavy Industry
+                    </button>
+                    <button data-filter="site" class="exp-tab px-3 py-1.5 rounded-md text-xs font-semibold border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-navy-900 transition-colors">
+                        Infrastructure &amp; Site
+                    </button>
+                    <button data-filter="sugar" class="exp-tab px-3 py-1.5 rounded-md text-xs font-semibold border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-navy-900 transition-colors">
+                        Sugar &amp; Manufacturing
+                    </button>
+                </div>
+            </div>
+
+            <div class="space-y-6">
+                <!-- Role 1: Lucky Cement Limited -->
+                <article data-sector="cement" class="exp-item rounded-xl bg-white dark:bg-navy-900/40 border border-slate-300 dark:border-slate-800 p-6 sm:p-8 print-flat">
+                    <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 pb-4 mb-4 border-b border-slate-200 dark:border-slate-800">
+                        <div>
+                            <h3 class="font-serif font-bold text-lg sm:text-xl text-ink dark:text-white">
+                                Intern, Electrical Department
+                            </h3>
+                            <p class="text-sm sm:text-base font-semibold text-navy-900 dark:text-slate-300 mt-0.5">
+                                Lucky Cement Limited, PEZU, Lakki Marwat
+                            </p>
+                        </div>
+                        <span class="inline-block self-start sm:self-auto px-3 py-1 rounded-md bg-slate-100 dark:bg-navy-900 border border-slate-300 dark:border-slate-700 text-xs font-semibold text-slate-800 dark:text-slate-200 whitespace-nowrap">
+                            21 Aug 2026 – 01 Oct 2026
+                        </span>
+                    </div>
+                    <ul class="space-y-2.5 text-sm sm:text-[15px] text-slate-800 dark:text-slate-200 leading-relaxed list-disc pl-5">
+                        <li>Completed a structured 6-week rotation across the plant's electrical areas, signed off by area in-charges and the DGM (Electrical).</li>
+                        <li><strong class="font-semibold text-ink dark:text-white">Substation and switchgear:</strong> studied 132kV/11kV/6.6kV/415V single line diagrams, HT/LT switchgear and busducts.</li>
+                        <li><strong class="font-semibold text-ink dark:text-white">Protection and maintenance:</strong> transformer protection, OLTC operation, VCB/SF6/ACB maintenance, overcurrent, earth fault and differential relays, APFC and harmonic filtering.</li>
+                        <li><strong class="font-semibold text-ink dark:text-white">Motors and drives:</strong> slip ring and squirrel cage motors, liquid resistance starters, VFDs for kiln main drives, raw mill and preheater fans.</li>
+                        <li><strong class="font-semibold text-ink dark:text-white">Testing and safety:</strong> thermography, tan delta, megger insulation testing, arc flash safety, LOTO and plant fault troubleshooting.</li>
+                        <li>Also covered DCS/PLC (Siemens CEMAT, ABB 800xA), HV DC rectifiers, UPS/DC battery banks and captive power synchronization.</li>
+                        <li>Commended by HR as punctual, hardworking, well organized and able to work under aggressive project timelines.</li>
+                    </ul>
+                </article>
+
+                <!-- Role 2: Bannu Mukhtar Contracting Company -->
+                <article data-sector="site" class="exp-item rounded-xl bg-white dark:bg-navy-900/40 border border-slate-300 dark:border-slate-800 p-6 sm:p-8 print-flat">
+                    <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 pb-4 mb-4 border-b border-slate-200 dark:border-slate-800">
+                        <div>
+                            <h3 class="font-serif font-bold text-lg sm:text-xl text-ink dark:text-white">
+                                Site Engineer
+                            </h3>
+                            <p class="text-sm sm:text-base font-semibold text-navy-900 dark:text-slate-300 mt-0.5">
+                                Bannu Mukhtar Contracting Company, Gandhara Dynamics AWC Project Site
+                            </p>
+                        </div>
+                        <span class="inline-block self-start sm:self-auto px-3 py-1 rounded-md bg-slate-100 dark:bg-navy-900 border border-slate-300 dark:border-slate-700 text-xs font-semibold text-slate-800 dark:text-slate-200 whitespace-nowrap">
+                            Jul 2025 – Jul 2026
+                        </span>
+                    </div>
+                    <ul class="space-y-2.5 text-sm sm:text-[15px] text-slate-800 dark:text-slate-200 leading-relaxed list-disc pl-5">
+                        <li>Managed site electrical installation, cable routing and distribution infrastructure commissioning for large-scale industrial facilities.</li>
+                        <li>Supervised termination crews for safe energization of substations and main distribution boards (MDBs).</li>
+                        <li>Coordinated with civil and mechanical teams on conduit routing, duct banks and lighting layouts.</li>
+                        <li>Enforced site safety compliance; mentored junior technicians on Lockout/Tagout (LOTO) and safe isolation.</li>
+                    </ul>
+                </article>
+
+                <!-- Role 3: Assistant Engineer - TSML Pvt Ltd -->
+                <article data-sector="sugar" class="exp-item rounded-xl bg-white dark:bg-navy-900/40 border border-slate-300 dark:border-slate-800 p-6 sm:p-8 print-flat">
+                    <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 pb-4 mb-4 border-b border-slate-200 dark:border-slate-800">
+                        <div>
+                            <h3 class="font-serif font-bold text-lg sm:text-xl text-ink dark:text-white">
+                                Assistant Engineer
+                            </h3>
+                            <p class="text-sm sm:text-base font-semibold text-navy-900 dark:text-slate-300 mt-0.5">
+                                TSML Pvt Ltd, Muzaffargarh
+                            </p>
+                        </div>
+                        <span class="inline-block self-start sm:self-auto px-3 py-1 rounded-md bg-slate-100 dark:bg-navy-900 border border-slate-300 dark:border-slate-700 text-xs font-semibold text-slate-800 dark:text-slate-200 whitespace-nowrap">
+                            Dec 2024 – Jul 2025
+                        </span>
+                    </div>
+                    <ul class="space-y-2.5 text-sm sm:text-[15px] text-slate-800 dark:text-slate-200 leading-relaxed list-disc pl-5">
+                        <li>Maintained transformers, VCBs, ACBs and motors; supported calibration and testing of protection relays and circuit breakers.</li>
+                        <li>Carried out megger insulation, continuity and voltage-drop tests on panels and rotating machinery.</li>
+                        <li>Interpreted schematics for transformer wiring and protection circuits; logged maintenance and test records in Maximo.</li>
+                        <li>Performed preventive and corrective maintenance to cut downtime; studied plant manuals to understand the plant's electrical system.</li>
+                    </ul>
+                </article>
+
+                <!-- Role 4: Trainee Engineer - TSML Pvt Ltd -->
+                <article data-sector="sugar" class="exp-item rounded-xl bg-white dark:bg-navy-900/40 border border-slate-300 dark:border-slate-800 p-6 sm:p-8 print-flat">
+                    <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 pb-4 mb-4 border-b border-slate-200 dark:border-slate-800">
+                        <div>
+                            <h3 class="font-serif font-bold text-lg sm:text-xl text-ink dark:text-white">
+                                Trainee Engineer
+                            </h3>
+                            <p class="text-sm sm:text-base font-semibold text-navy-900 dark:text-slate-300 mt-0.5">
+                                TSML Pvt Ltd, Muzaffargarh
+                            </p>
+                        </div>
+                        <span class="inline-block self-start sm:self-auto px-3 py-1 rounded-md bg-slate-100 dark:bg-navy-900 border border-slate-300 dark:border-slate-700 text-xs font-semibold text-slate-800 dark:text-slate-200 whitespace-nowrap">
+                            Nov 2023 – Nov 2024
+                        </span>
+                    </div>
+                    <ul class="space-y-2.5 text-sm sm:text-[15px] text-slate-800 dark:text-slate-200 leading-relaxed list-disc pl-5">
+                        <li>Repaired and troubleshot three-phase VFDs: ABB, Danfoss, Vacon, Allen Bradley, Siemens, TSK, PowerFlex.</li>
+                        <li>Assisted senior engineers with LV cable termination, cable tray alignment, conduit dressing, and motor terminal box connections.</li>
+                        <li>Troubleshot motor control circuits; hands-on electronics repair and calibration; routine maintenance and safety checks.</li>
+                    </ul>
+                </article>
+            </div>
+        </section>
+
+        <!-- 3. TECHNICAL SKILLS SECTION -->
+        <section id="skills" class="space-y-6">
+            <div class="pb-3 border-b-2 border-navy-900 dark:border-slate-700">
+                <span class="text-xs font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">Domain Expertise</span>
+                <h2 class="font-serif font-bold text-2xl sm:text-3xl text-ink dark:text-white mt-1">
+                    Technical Skills
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <!-- Card 1: Power & Protection -->
+                <div class="rounded-xl bg-white dark:bg-navy-900/40 border border-slate-300 dark:border-slate-800 p-6 border-t-4 border-t-navy-900 dark:border-t-white print-flat">
+                    <div class="flex items-center gap-2.5 mb-3">
+                        <i data-lucide="zap" class="w-5 h-5 text-navy-900 dark:text-white"></i>
+                        <h3 class="font-serif font-bold text-base sm:text-lg text-ink dark:text-white">
+                            Power &amp; Protection
+                        </h3>
+                    </div>
+                    <p class="text-sm sm:text-[15px] text-slate-800 dark:text-slate-200 leading-relaxed">
+                        Single line diagrams, transformers, OLTC, VCB/SF6/ACB, protection relay testing, MCC panels, motor connections, substation energization.
+                    </p>
+                </div>
+
+                <!-- Card 2: Drives & Automation -->
+                <div class="rounded-xl bg-white dark:bg-navy-900/40 border border-slate-300 dark:border-slate-800 p-6 border-t-4 border-t-navy-900 dark:border-t-white print-flat">
+                    <div class="flex items-center gap-2.5 mb-3">
+                        <i data-lucide="cpu" class="w-5 h-5 text-navy-900 dark:text-white"></i>
+                        <h3 class="font-serif font-bold text-base sm:text-lg text-ink dark:text-white">
+                            Drives &amp; Automation
+                        </h3>
+                    </div>
+                    <p class="text-sm sm:text-[15px] text-slate-800 dark:text-slate-200 leading-relaxed">
+                        VFD installation, tuning and repair (ABB, Danfoss, Vacon, Siemens, Allen Bradley); PLC applications.
+                    </p>
+                </div>
+
+                <!-- Card 3: Testing & HSE -->
+                <div class="rounded-xl bg-white dark:bg-navy-900/40 border border-slate-300 dark:border-slate-800 p-6 border-t-4 border-t-navy-900 dark:border-t-white print-flat">
+                    <div class="flex items-center gap-2.5 mb-3">
+                        <i data-lucide="shield-check" class="w-5 h-5 text-navy-900 dark:text-white"></i>
+                        <h3 class="font-serif font-bold text-base sm:text-lg text-ink dark:text-white">
+                            Testing &amp; HSE
+                        </h3>
+                    </div>
+                    <p class="text-sm sm:text-[15px] text-slate-800 dark:text-slate-200 leading-relaxed">
+                        Megger insulation resistance, continuity, ground tests, LOTO, safe isolation.
+                    </p>
+                </div>
+
+                <!-- Card 4: Software -->
+                <div class="rounded-xl bg-white dark:bg-navy-900/40 border border-slate-300 dark:border-slate-800 p-6 border-t-4 border-t-navy-900 dark:border-t-white print-flat">
+                    <div class="flex items-center gap-2.5 mb-3">
+                        <i data-lucide="monitor" class="w-5 h-5 text-navy-900 dark:text-white"></i>
+                        <h3 class="font-serif font-bold text-base sm:text-lg text-ink dark:text-white">
+                            Software
+                        </h3>
+                    </div>
+                    <p class="text-sm sm:text-[15px] text-slate-800 dark:text-slate-200 leading-relaxed">
+                        MATLAB &amp; Simulink, Proteus, Maximo, MS Office, MS Visio.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. EDUCATION, CREDENTIALS & LEADERSHIP SECTION -->
+        <section id="education" class="space-y-6">
+            <div class="pb-3 border-b-2 border-navy-900 dark:border-slate-700">
+                <span class="text-xs font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">Qualifications</span>
+                <h2 class="font-serif font-bold text-2xl sm:text-3xl text-ink dark:text-white mt-1">
+                    Education, Credentials &amp; Leadership
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Left Column: University Degree & FYP -->
+                <div class="rounded-xl bg-white dark:bg-navy-900/40 border border-slate-300 dark:border-slate-800 p-6 sm:p-7 flex flex-col justify-between space-y-5 print-flat">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                            <span class="text-xs font-bold uppercase tracking-wider text-navy-900 dark:text-slate-300">
+                                Academic Degree
+                            </span>
+                            <span class="px-2.5 py-0.5 rounded bg-slate-100 dark:bg-navy-900 border border-slate-300 dark:border-slate-700 text-xs font-semibold text-slate-800 dark:text-slate-200">
+                                2019 – 2024
+                            </span>
+                        </div>
+                        <h3 class="font-serif font-bold text-lg sm:text-xl text-ink dark:text-white">
+                            BS in Electrical Power Engineering
+                        </h3>
+                        <p class="text-sm sm:text-base font-medium text-slate-700 dark:text-slate-300 mt-1">
+                            COMSATS University Islamabad, Abbottabad Campus
+                        </p>
+                    </div>
+
+                    <div class="p-4 rounded-lg bg-paper dark:bg-navy-950 border border-slate-200 dark:border-slate-800">
+                        <p class="text-xs font-bold uppercase tracking-wider text-navy-900 dark:text-slate-300 mb-1">
+                            Final Year Project
+                        </p>
+                        <p class="text-sm text-slate-800 dark:text-slate-200 leading-relaxed">
+                            Wind-powered EV Charging Station with Vehicle-to-Grid (V2G) capability.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Right Column: Registration, Certification & Voluntary Role -->
+                <div class="rounded-xl bg-white dark:bg-navy-900/40 border border-slate-300 dark:border-slate-800 p-6 sm:p-7 space-y-5 print-flat">
+                    <div class="pb-4 border-b border-slate-200 dark:border-slate-800">
+                        <span class="text-xs font-bold uppercase tracking-wider text-navy-900 dark:text-slate-300 block mb-1">
+                            Engineering Registration
+                        </span>
+                        <h3 class="font-serif font-bold text-base sm:text-lg text-ink dark:text-white">
+                            Registered Engineer — Pakistan Engineering Council
+                        </h3>
+                <!-- Right Column: Certification & Voluntary Role -->
+                <div class="rounded-xl bg-white dark:bg-navy-900/40 border border-slate-300 dark:border-slate-800 p-6 sm:p-7 flex flex-col justify-between space-y-5 print-flat">
+                    <div class="pb-5 border-b border-slate-200 dark:border-slate-800">
+                        <span class="text-xs font-bold uppercase tracking-wider text-navy-900 dark:text-slate-300 block mb-1.5">
+                            Certification • Dec 2023
+                        </span>
+                        <h3 class="font-serif font-bold text-lg text-ink dark:text-white">
+                            Applications on Industrial Control Using PLCs
+                        </h3>
+                        <p class="text-sm text-slate-700 dark:text-slate-300 mt-1">
+                            Industrial PLC control logic, automation interfacing &amp; instrumentation applications.
+                        </p>
+                    </div>
+
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-navy-900 dark:text-slate-300 block mb-1.5">
+                            Voluntary Leadership
+                        </span>
+                        <h3 class="font-serif font-bold text-lg text-ink dark:text-white">
+                            Batch Leader &amp; Documentation Head, Empowerment Premises
+                        </h3>
+                        <p class="text-sm text-slate-700 dark:text-slate-300 mt-1">
+                            Daily operations, attendance, reporting.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. HIGH-CONTRAST CLASSIC CONTACT FOOTER -->
+        <footer id="contact" class="rounded-xl bg-navy-900 text-white p-7 sm:p-10 border border-navy-800 shadow-sm print-flat">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-7 border-b border-white/15">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-slate-300">Direct Correspondence</span>
+                    <h2 class="font-serif font-bold text-2xl sm:text-3xl text-white mt-1">
+                        Muhammad Asfand Yar
+                    </h2>
+                    <p class="text-sm text-slate-200 mt-1">
+                        Electrical Power Engineer • Power, Industrial &amp; Infrastructure Sector
+                    </p>
+                </div>
+                <button onclick="window.print()" class="self-start md:self-auto inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-white text-navy-950 hover:bg-slate-200 font-semibold text-sm transition-colors no-print">
+                    <i data-lucide="printer" class="w-4 h-4"></i>
+                    <span>Print / Save Executive CV</span>
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-7">
+                <!-- Phone -->
+                <div class="p-4 rounded-lg bg-white/5 border border-white/15 flex items-center justify-between gap-3">
+                    <div>
+                        <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-300 block">Phone</span>
+                        <a href="tel:03331652581" class="text-sm font-semibold text-white hover:underline mt-0.5 block">
+                            0333-1652581
+                        </a>
+                    </div>
+                    <button onclick="copyText('0333-1652581', 'Phone number')" class="p-2 rounded-md bg-white/10 hover:bg-white/20 text-white transition-colors no-print" title="Copy phone number">
+                        <i data-lucide="copy" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+                <!-- Email -->
+                <div class="p-4 rounded-lg bg-white/5 border border-white/15 flex items-center justify-between gap-3 min-w-0">
+                    <div class="min-w-0">
+                        <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-300 block">Email</span>
+                        <a href="mailto:mohammadasfandyar1327@gmail.com" class="text-sm font-semibold text-white hover:underline mt-0.5 truncate block">
+                            mohammadasfandyar1327@gmail.com
+                        </a>
+                    </div>
+                    <button onclick="copyText('mohammadasfandyar1327@gmail.com', 'Email address')" class="p-2 rounded-md bg-white/10 hover:bg-white/20 text-white transition-colors shrink-0 no-print" title="Copy email address">
+                        <i data-lucide="copy" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+                <!-- Location -->
+                <div class="p-4 rounded-lg bg-white/5 border border-white/15 flex items-center justify-between gap-3">
+                    <div>
+                        <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-300 block">Location</span>
+                        <span class="text-sm font-semibold text-white mt-0.5 block">
+                            Dera Ismail Khan, Pakistan
+                        </span>
+                    </div>
+                    <button onclick="copyText('Dera Ismail Khan, Pakistan', 'Location')" class="p-2 rounded-md bg-white/10 hover:bg-white/20 text-white transition-colors no-print" title="Copy location">
+                        <i data-lucide="copy" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="mt-8 pt-5 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-300">
+                <span>© <span id="year"></span> Muhammad Asfand Yar. All rights reserved.</span>
+                <span>Electrical Power Engineer • Dera Ismail Khan, Pakistan</span>
+            </div>
+        </footer>
+
+    </main>
+
+    <!-- Non-intrusive Toast Notification -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-200 pointer-events-none no-print">
+        <div class="flex items-center gap-2.5 px-4 py-3 rounded-lg bg-ink text-white dark:bg-white dark:text-navy-950 shadow-lg border border-slate-700 dark:border-slate-300 text-sm font-medium">
+            <i data-lucide="check" class="w-4 h-4 text-emerald-400 dark:text-emerald-700 shrink-0"></i>
+            <span id="toast-message">Copied to clipboard</span>
+        </div>
+    </div>
+
+    <script>
+        // Render icons
+        lucide.createIcons();
+
+        // Set current year
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Light / Dark Contrast Toggle (Defaults to Classic High-Contrast Alabaster Light)
+        const htmlEl = document.documentElement;
+        const themeToggleBtn = document.getElementById('theme-toggle');
+
+        if (localStorage.getItem('classic-theme') === 'dark') {
+            htmlEl.classList.add('dark');
+        }
+
+        themeToggleBtn.addEventListener('click', () => {
+            htmlEl.classList.toggle('dark');
+            localStorage.setItem('classic-theme', htmlEl.classList.contains('dark') ? 'dark' : 'light');
+        });
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // Experience Filter Tabs
+        const expTabs = document.querySelectorAll('.exp-tab');
+        const expItems = document.querySelectorAll('.exp-item');
+
+        expTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                expTabs.forEach(t => {
+                    t.classList.remove('bg-navy-900', 'text-white', 'dark:bg-white', 'dark:text-navy-950');
+                    t.classList.add('border', 'border-slate-300', 'dark:border-slate-700', 'text-slate-700', 'dark:text-slate-300');
+                });
+                tab.classList.remove('border', 'border-slate-300', 'dark:border-slate-700', 'text-slate-700', 'dark:text-slate-300');
+                tab.classList.add('bg-navy-900', 'text-white', 'dark:bg-white', 'dark:text-navy-950');
+
+                const selected = tab.getAttribute('data-filter');
+                expItems.forEach(item => {
+                    if (selected === 'all' || item.getAttribute('data-sector') === selected) {
+                        item.classList.remove('hidden');
+                    } else {
+                        item.classList.add('hidden');
+                    }
+                });
+            });
+        });
+
+        // Toast Helper
+        let toastTimer;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = msg;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 2800);
+        }
+
+        // Clipboard Copy Helper
+        function copyText(text, label) {
+            const el = document.createElement('textarea');
+            el.value = text;
+            el.style.position = 'fixed';
+            el.style.opacity = '0';
+            document.body.appendChild(el);
+            el.select();
+            try {
+                document.execCommand('copy');
+                showToast(`${label} copied: ${text}`);
+            } catch (e) {
+                showToast(`Unable to copy ${label}`);
+            }
+            document.body.removeChild(el);
+        }
+
+        // Clean SVG Fallback for Industrial & Distribution Photographs
+        function handleImgFallback(imgEl, caption) {
+            imgEl.onerror = null;
+            const wrapper = imgEl.parentElement;
+            wrapper.innerHTML = `
+                <div class="w-full h-full flex flex-col items-center justify-center bg-navy-900 text-white p-6 text-center select-none">
+                    <svg class="w-12 h-12 text-amber-300 mb-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+                    </svg>
+                    <span class="font-serif font-bold text-sm tracking-wide text-white">${caption}</span>
+                    <span class="text-[11px] uppercase tracking-widest text-slate-300 mt-1">Industrial Power &amp; Distribution</span>
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>
